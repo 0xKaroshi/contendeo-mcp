@@ -2,7 +2,7 @@
 
 Contendeo exposes four MCP tools. This document is the canonical reference for each — input schema, output structure, credit cost, and edge cases.
 
-All four tools accept video URLs from YouTube, Instagram Reels, Vimeo, Twitter/X, TikTok, and direct video URLs (MP4, WebM, etc.). URL normalization (tracking param stripping, mobile URL rewriting) happens server-side.
+All four tools accept video URLs from YouTube, Instagram Reels, Vimeo, Twitter/X, TikTok, and direct video URLs (MP4, WebM, MOV). URL normalization (tracking param stripping, mobile URL rewriting) happens server-side.
 
 ---
 
@@ -15,10 +15,28 @@ Fast audio-only transcription with timestamped segments.
 
 ### Input
 
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `video_url` | string | yes | URL of the video to transcribe |
-| `language` | string | no | ISO 639-1 code (e.g., `"en"`, `"es"`). Defaults to auto-detection |
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `video_url` | string | yes | — | Public URL of the video to transcribe. Supports YouTube, Instagram Reels, Vimeo, Twitter/X, TikTok, and direct video URLs (MP4, WebM, MOV). |
+| `language` | string | no | `"auto"` | ISO 639-1 language code (e.g., `"en"`, `"es"`, `"ja"`). If omitted, language is auto-detected from the audio. |
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "video_url": {
+      "type": "string",
+      "description": "Public URL of the video to transcribe. Supports YouTube, Instagram Reels, Vimeo, Twitter/X, TikTok, and direct video URLs (MP4, WebM, MOV)."
+    },
+    "language": {
+      "type": "string",
+      "description": "ISO 639-1 language code (e.g., 'en', 'es', 'ja'). If omitted, language is auto-detected from the audio.",
+      "default": "auto"
+    }
+  },
+  "required": ["video_url"]
+}
+```
 
 ### Output
 
@@ -75,10 +93,28 @@ Full multimodal analysis. Combines transcription, keyframe vision analysis, and 
 
 ### Input
 
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `video_url` | string | yes | URL of the video to analyze |
-| `focus` | string | no | `"general"`, `"technical"`, `"crypto"`. Tunes the vision prompts for specific domains. Defaults to `"general"` |
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `video_url` | string | yes | — | Public URL of the video to analyze with the full multimodal pipeline (transcription + keyframe vision + OCR). |
+| `focus` | string \| null | no | `null` | Optional domain tuning for the vision prompts. One of `"general"`, `"technical"`, or `"crypto"`. If omitted, uses balanced general-purpose extraction. Does not change credit cost. |
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "video_url": {
+      "type": "string",
+      "description": "Public URL of the video to analyze with the full multimodal pipeline (transcription + keyframe vision + OCR)."
+    },
+    "focus": {
+      "anyOf": [{"type": "string"}, {"type": "null"}],
+      "description": "Optional domain tuning for the vision prompts. One of 'general', 'technical', or 'crypto'. If omitted, uses balanced general-purpose extraction. Does not change credit cost.",
+      "default": null
+    }
+  },
+  "required": ["video_url"]
+}
+```
 
 ### Output
 
@@ -134,7 +170,8 @@ Full multimodal analysis. Combines transcription, keyframe vision analysis, and 
 
 ### Focus modes
 
-- **`general`** (default) — balanced extraction, works for most content
+- **`null`** (default) — balanced general-purpose extraction, works for most content
+- **`general`** — explicit general extraction, equivalent behavior to null
 - **`technical`** — biases vision prompts toward code, architecture diagrams, config values, terminal output
 - **`crypto`** — biases toward chart indicators, token tickers, contract addresses, DeFi dashboards, trading UI
 
@@ -163,12 +200,38 @@ Analyze a specific time range of a video. Costs are flat per call, regardless of
 
 ### Input
 
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `video_url` | string | yes | URL of the video |
-| `start_time` | string | yes | Timestamp (`"MM:SS"`, `"HH:MM:SS"`, or seconds as string) |
-| `end_time` | string | yes | Timestamp (same format as start) |
-| `mode` | string | no | `"quick"` (transcription only) or `"deep"` (full multimodal). Defaults to `"quick"` |
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `video_url` | string | yes | — | Public URL of the video. Only the specified time range is downloaded and analyzed. |
+| `start_time` | string | yes | — | Clip start timestamp. Accepts `"MM:SS"`, `"HH:MM:SS"`, or seconds as a string (e.g., `"870"`). |
+| `end_time` | string | yes | — | Clip end timestamp. Same format as start_time. Clip length must be between 5 seconds and 30 minutes. |
+| `mode` | string | no | `"quick"` | Analysis mode. `"quick"` returns transcription only (1 credit). `"deep"` returns the full multimodal analysis (3 credits). |
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "video_url": {
+      "type": "string",
+      "description": "Public URL of the video. Only the specified time range is downloaded and analyzed."
+    },
+    "start_time": {
+      "type": "string",
+      "description": "Clip start timestamp. Accepts 'MM:SS', 'HH:MM:SS', or seconds as a string (e.g., '870')."
+    },
+    "end_time": {
+      "type": "string",
+      "description": "Clip end timestamp. Same format as start_time. Clip length must be between 5 seconds and 30 minutes."
+    },
+    "mode": {
+      "type": "string",
+      "description": "Analysis mode. 'quick' returns transcription only (1 credit). 'deep' returns the full multimodal analysis (3 credits). Defaults to 'quick'.",
+      "default": "quick"
+    }
+  },
+  "required": ["video_url", "start_time", "end_time"]
+}
+```
 
 ### Output
 
@@ -197,10 +260,29 @@ Process multiple videos in parallel. Returns individual analyses plus cross-vide
 
 ### Input
 
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `video_urls` | array of strings | yes | List of video URLs (max 10) |
-| `mode` | string | no | `"quick"` or `"deep"`. Defaults to `"quick"` |
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `video_urls` | array of strings | yes | — | Array of video URLs to analyze in parallel. Max 10 URLs per call. Returns individual results plus cross-video synthesis (common themes, shared entities, contradictions). |
+| `mode` | string | no | `"quick"` | Per-video analysis mode — `"quick"` (1 credit each) or `"deep"` (5 credits each). 10% discount applied when 5 or more URLs are provided. |
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "video_urls": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Array of video URLs to analyze in parallel. Max 10 URLs per call. Returns individual results plus cross-video synthesis (common themes, shared entities, contradictions)."
+    },
+    "mode": {
+      "type": "string",
+      "description": "Per-video analysis mode — 'quick' (1 credit each) or 'deep' (5 credits each). 10% discount applied when 5 or more URLs are provided. Defaults to 'quick'.",
+      "default": "quick"
+    }
+  },
+  "required": ["video_urls"]
+}
+```
 
 ### Output
 
@@ -258,7 +340,7 @@ Example: 5 videos, deep mode = (5 × 5) × 0.9 = 22.5 → rounded up to **23 cre
 
 - Max 10 URLs per call
 - If any individual URL fails, that video is marked `"status": "failed"` in the results but the batch continues
-- Partial batch failures are refunded per-video
+- Partial batch failures are refunded per-video [TODO: confirm with Karoshi]
 
 ---
 
@@ -267,8 +349,8 @@ Example: 5 videos, deep mode = (5 × 5) × 0.9 = 22.5 → rounded up to **23 cre
 All four tools share a URL-hash cache. A repeat call on the same URL with the same parameters returns cached results **for free** (zero credits).
 
 - Cache keyed on: normalized URL + tool name + parameters (e.g., `focus`, `mode`, time range)
-- Cache TTL: 7 days
-- Cache scope: **global** — benefits all Contendeo users, not just the original caller
+- Cache TTL: 7 days [TODO: confirm with Karoshi]
+- Cache scope: [TODO: confirm with Karoshi] — whether global (all users) or per-account
 - Cache hits are flagged in response meta (`cache_hit: true`)
 
 If you need a fresh analysis (e.g., the video was re-uploaded), contact support — manual cache invalidation is available on request.
@@ -298,13 +380,7 @@ Credits are **not charged** on failures. If credits were deducted at the start o
 
 ## Rate limits
 
-Per-account rate limits:
-
-- Free / Pro: 10 requests/minute
-- Power: 30 requests/minute
-- PAYG: scales with plan attached to the card on file
-
-Exceeding rate limits returns HTTP 429 with `Retry-After` header.
+[TODO: confirm with Karoshi] — Per-account rate limits by plan tier (Free/Pro, Power, PAYG) and whether HTTP 429 + `Retry-After` header behavior is accurate.
 
 ---
 
