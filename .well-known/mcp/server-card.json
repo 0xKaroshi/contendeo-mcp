@@ -1,0 +1,47 @@
+{
+  "name": "contendeo",
+  "display_name": "Contendeo",
+  "description": "Give your agent eyes. Multimodal video analysis MCP — audio transcription, visual frame analysis, and OCR unified into one structured context output.",
+  "version": "1.0.0",
+  "homepage": "https://contendeo.app",
+  "documentation": "https://contendeo.app",
+  "icon": "https://contendeo.app/favicon.png",
+  "license": "Commercial",
+  "author": {
+    "name": "Karoshi",
+    "url": "https://x.com/0xKaroshi"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://contendeo.app/mcp/"
+  },
+  "authentication": {
+    "type": "oauth2",
+    "discovery_url": "https://contendeo.app/.well-known/oauth-authorization-server"
+  },
+  "tools": [
+    {
+      "name": "quick_transcribe",
+      "description": "Fast audio transcription of a video URL. Returns timestamped transcript segments.",
+      "cost_credits": 1
+    },
+    {
+      "name": "deep_analyze",
+      "description": "Full multimodal analysis — audio transcription, keyframe vision analysis, and OCR combined into a unified structured output. Best for charts, dashboards, and data-dense content.",
+      "cost_credits": 5
+    },
+    {
+      "name": "clip_context",
+      "description": "Analyze a specific timestamp range of a video (quick or deep mode). Cost varies: 1 credit quick mode, 3 credits deep mode.",
+      "cost_credits_min": 1,
+      "cost_credits_max": 3
+    },
+    {
+      "name": "batch_analyze",
+      "description": "Process multiple videos in parallel with cross-video synthesis. Per-video rate with 10% discount on 5+ videos.",
+      "cost_credits": "per-video"
+    }
+  ],
+  "categories": ["video", "multimodal", "transcription", "vision", "ocr"],
+  "keywords": ["video analysis", "youtube mcp", "multimodal", "video understanding", "transcription", "vision", "ocr", "content analysis"]
+}
