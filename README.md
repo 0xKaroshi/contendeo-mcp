@@ -13,11 +13,11 @@ Contendeo is the multimodal layer that lets your AI actually see video — not j
 
 ## What it is
 
-Contendeo is a remote MCP server that gives LLMs frame-level context from video — transcription, keyframe vision analysis, OCR, and structured output, unified into a single response your agent can reason over.
+Contendeo is a remote MCP server that gives LLMs frame-level context from video — transcription, keyframe vision analysis, OCR, sound events and structured output, unified into a single response your agent can reason over.
 
-Paste a YouTube, Instagram Reels, Vimeo, Twitter/X, TikTok, or direct video URL into Claude (or any MCP client). Contendeo downloads, transcribes, extracts keyframes, runs OCR, analyzes visuals, and returns a structured document.
+Paste a YouTube, Instagram Reels, Twitter/X, TikTok, or direct video URL (.mp4, .webm, .mov) into Claude (or any MCP client). Contendeo downloads, transcribes, extracts keyframes, runs OCR, analyzes visuals and the soundtrack, and returns a structured document. Vimeo links are not supported yet.
 
-Live at **[contendeo.app](https://contendeo.app)**. MCP endpoint at **[contendeo.app/mcp/](https://contendeo.app/mcp/)**.
+Live at **[contendeo.app](https://contendeo.app)**. MCP endpoint: **`https://contendeo.app/mcp?ref=github`** (any address under `https://contendeo.app/mcp` works).
 
 ## Why it exists
 
@@ -29,59 +29,60 @@ See the side-by-side comparison at **[contendeo.app/demo](https://contendeo.app/
 
 ## Tools
 
-Four tools exposed over MCP. Credit costs charged per successful call. Cache hits are free.
+Five tools exposed over MCP. Credits are charged per successful call; cache hits are free and failed calls are refunded automatically.
 
 | Tool | Credits | What it does |
 |---|---|---|
-| `quick_transcribe` | 1 | Timestamped transcript with speaker identification. Audio-only. Fast. |
-| `deep_analyze` | 5 | Full multimodal pipeline — transcript + keyframe vision + OCR, unified output. |
-| `clip_context` | 1 (quick) / 3 (deep) | Analyze a specific timestamp range without paying for the full video. |
-| `batch_analyze` | per-video, −10% at 5+ | Process up to 10 videos in parallel with cross-video synthesis. |
+| `quick_transcribe` | 10 | Timestamped transcript only. YouTube captions are used when available, at any video length. |
+| `deep_analyze` | 50 | Full multimodal analysis: transcript + keyframe vision + OCR + sound events, with a summary, key claims with timestamps and on-screen values. |
+| `clip_context` | 30 (deep) / 10 (quick) | One time range (5 seconds to 30 minutes) of a video of **any length**; only that range is downloaded. |
+| `ask_video` | 50 / 30 for a time range / 20 quick / 10 follow-up | Answers one specific question about a video, with timestamped evidence; optional JSON answer schema. |
+| `batch_analyze` | each video at its tool's price | Up to 10 videos (each as `quick_transcribe` or `deep_analyze`) plus a cross-video synthesis. |
 
 Full schemas and response formats: [`docs/tools.md`](docs/tools.md).
+
+### Audio
+
+`deep_analyze` and `clip_context` (deep mode) return an optional `analysis.audio` section: sound events with timestamps (e.g. glass breaking, a dog barking, applause, keyboard typing; repeated sounds grouped with every time listed), whether the track is speech, music or other sound, music style and tempo, loudness (LUFS, true peak) and silent gaps. Details: [contendeo.app/docs#audio](https://contendeo.app/docs#audio).
+
+## Limits
+
+- Full-video analysis: videos up to 2 hours.
+- Clips (`clip_context`, or `ask_video` with a time range) and YouTube transcripts: videos of any length.
+- Live streams can be analyzed once they have ended.
 
 ## Installation
 
 Contendeo is a remote MCP server — no local install, no package download. Connect via URL from your MCP client.
 
-### Claude Desktop
+### Claude (claude.ai and the desktop app)
 
-Add to your `claude_desktop_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "contendeo": {
-      "url": "https://contendeo.app/mcp/"
-    }
-  }
-}
-```
-
-Claude will walk you through OAuth on first use.
+Settings → Connectors → Add custom connector → paste `https://contendeo.app/mcp?ref=github` → Add → sign in. Contendeo is also listed in the Claude connectors directory.
 
 ### Claude Code
 
 ```bash
-claude mcp add --transport http contendeo https://contendeo.app/mcp/
+claude mcp add --transport http contendeo "https://contendeo.app/mcp?ref=github"
 ```
+
+Then run `/mcp` and sign in.
 
 ### Other MCP clients (Cursor, Continue, Cline, etc.)
 
-Any client that supports remote MCP servers over streamable HTTP. Point it at `https://contendeo.app/mcp/`.
+Any client that supports remote MCP servers over streamable HTTP with OAuth. Point it at `https://contendeo.app/mcp?ref=github`.
 
-Full walkthrough with screenshots: [`docs/installation.md`](docs/installation.md).
+Full walkthrough: [contendeo.app/connect](https://contendeo.app/connect).
 
 ## Authentication
 
-Contendeo uses OAuth 2.0. First use flow:
+Contendeo uses OAuth 2.0 (dynamic client registration, PKCE). First use flow:
 
 1. Your MCP client initiates a connection
-2. Browser redirect to contendeo.app sign-in (Google OAuth or email)
-3. Approve the MCP client
-4. Bearer token issued, client reconnects, tools become available
+2. Browser opens contendeo.app sign-in (Google)
+3. Approve the client
+4. Token issued, client reconnects, tools become available
 
-New accounts get 10 free credits. No card required.
+New accounts get **100 free credits**. No card required.
 
 Details: [`docs/authentication.md`](docs/authentication.md).
 
@@ -89,14 +90,14 @@ Details: [`docs/authentication.md`](docs/authentication.md).
 
 | Plan | Price | Credits | Notes |
 |---|---|---|---|
-| Free | $0 | 10 on signup | All 4 tools, no card |
-| Pro | $12/mo (₹999) | 100/mo | Priority queue, rollover to 200 |
-| Power | $39/mo (₹3,299) | 500/mo | Batch, webhooks, rollover to 1000 |
-| PAYG | $0.15/credit | on demand | No subscription |
+| Free | $0 | 100 on signup | All five tools, no card |
+| Pro | $12/month | 1,000/month | Unused credits carry over, cancel anytime |
+| Power | $39/month | 5,000/month | Unused credits carry over, cancel anytime |
+| Pay as you go | $0.015/credit | packs of 500 ($7.50), 1,000, 2,500, 5,000 | No subscription |
 
-Cache hits are free. Failed analyses auto-refund.
+Prices in US dollars. Cache hits are free. Failed analyses are refunded automatically.
 
-Details: [`docs/pricing.md`](docs/pricing.md).
+Current prices: [contendeo.app/#pricing](https://contendeo.app/#pricing).
 
 ## Stack
 
@@ -106,7 +107,8 @@ Under the hood:
 - **[Apify](https://apify.com)** — Instagram Reels fetching
 - **[Webshare](https://webshare.io)** — residential proxy pool for YouTube anti-bot
 - **[ffmpeg](https://ffmpeg.org)** — audio extraction + keyframe scene detection
-- **[Groq Whisper](https://groq.com)** (large-v3) — transcription
+- **[Groq Whisper](https://groq.com)** (large-v3) — transcription (YouTube captions first, when available)
+- **[EfficientAT](https://github.com/fschmid56/EfficientAT)** (mn10_as, AudioSet, ONNX) — sound events, music and speech share
 - **[Tesseract OCR](https://github.com/tesseract-ocr/tesseract)** — deterministic text extraction from frames
 - **[Claude Vision](https://www.anthropic.com/api)** (Sonnet 4.6) — visual frame analysis
 - **[Supabase](https://supabase.com)** — auth + Postgres
@@ -118,9 +120,10 @@ Under the hood:
 
 - Landing — [contendeo.app](https://contendeo.app)
 - Demo — [contendeo.app/demo](https://contendeo.app/demo)
-- MCP endpoint — [contendeo.app/mcp/](https://contendeo.app/mcp/)
+- MCP endpoint — `https://contendeo.app/mcp?ref=github`
+- Setup guide — [contendeo.app/connect](https://contendeo.app/connect)
 - Dashboard — [contendeo.app/dashboard](https://contendeo.app/dashboard)
-- Docs — [`docs/`](docs/)
+- Docs — [contendeo.app/docs](https://contendeo.app/docs) and [`docs/`](docs/)
 - Server card — [contendeo.app/.well-known/mcp/server-card.json](https://contendeo.app/.well-known/mcp/server-card.json)
 
 ## Support

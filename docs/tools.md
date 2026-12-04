@@ -2,7 +2,7 @@
 
 Contendeo exposes four MCP tools. This document is the canonical reference for each — input schema, output structure, credit cost, and edge cases.
 
-All four tools accept video URLs from YouTube, Instagram Reels, Vimeo, Twitter/X, TikTok, and direct video URLs (MP4, WebM, MOV). URL normalization (tracking param stripping, mobile URL rewriting) happens server-side.
+All four tools accept video URLs from YouTube, Instagram Reels, Twitter/X, TikTok, and direct video URLs (MP4, WebM, MOV). URL normalization (tracking param stripping, mobile URL rewriting) happens server-side.
 
 ---
 
@@ -17,7 +17,7 @@ Fast audio-only transcription with timestamped segments.
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `video_url` | string | yes | — | Public URL of the video to transcribe. Supports YouTube, Instagram Reels, Vimeo, Twitter/X, TikTok, and direct video URLs (MP4, WebM, MOV). |
+| `video_url` | string | yes | — | Public URL of the video to transcribe. Supports YouTube, Instagram Reels, Twitter/X, TikTok, and direct video URLs (MP4, WebM, MOV). |
 | `language` | string | no | `"auto"` | ISO 639-1 language code (e.g., `"en"`, `"es"`, `"ja"`). If omitted, language is auto-detected from the audio. |
 
 ```json
@@ -26,7 +26,7 @@ Fast audio-only transcription with timestamped segments.
   "properties": {
     "video_url": {
       "type": "string",
-      "description": "Public URL of the video to transcribe. Supports YouTube, Instagram Reels, Vimeo, Twitter/X, TikTok, and direct video URLs (MP4, WebM, MOV)."
+      "description": "Public URL of the video to transcribe. Supports YouTube, Instagram Reels, Twitter/X, TikTok, and direct video URLs (MP4, WebM, MOV)."
     },
     "language": {
       "type": "string",

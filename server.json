@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.contendeo/contendeo",
   "title": "Contendeo",
-  "description": "Multimodal video analysis MCP server. Transcription, keyframe vision, and OCR for YouTube, Instagram, Vimeo, X, TikTok, and direct video URLs.",
+  "description": "Multimodal video analysis MCP server. Transcription, keyframe vision, and OCR for YouTube, Instagram, X, TikTok, and direct video URLs.",
   "websiteUrl": "https://contendeo.app",
   "repository": {
     "url": "https://github.com/0xKaroshi/contendeo-mcp",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "remotes": [
     {
       "type": "streamable-http",
@@ -18,7 +18,7 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "tool": "manual",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "tools_exposed": [
         "quick_transcribe",
         "deep_analyze",
@@ -29,5 +29,21 @@
       "pricing_model": "credit-based",
       "free_tier_credits": 10
     }
-  }
+  },
+  "icons": [
+    {
+      "src": "https://contendeo.app/logo.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    },
+    {
+      "src": "https://contendeo.app/android-chrome-512x512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ]
 }

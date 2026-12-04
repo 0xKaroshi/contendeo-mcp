@@ -12,7 +12,6 @@ Claude can't watch videos directly. MCP clients with video support typically onl
 
 - YouTube (including Shorts)
 - Instagram (Reels, posts with video)
-- Vimeo
 - Twitter/X (native video)
 - TikTok
 - Direct video URLs (MP4, WebM, MOV, etc.)

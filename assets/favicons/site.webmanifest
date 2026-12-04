@@ -11,10 +11,16 @@
       "src": "/assets/favicons/android-chrome-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "/assets/favicons/maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
-  "theme_color": "#00FF41",
-  "background_color": "#000000",
+  "theme_color": "#f5f8f5",
+  "background_color": "#f5f8f5",
   "display": "standalone",
   "start_url": "/"
 }
