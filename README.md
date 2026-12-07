@@ -29,7 +29,7 @@ See the side-by-side comparison at **[contendeo.app/demo](https://contendeo.app/
 
 ## Tools
 
-Five tools exposed over MCP. Credits are charged per successful call; cache hits are free and failed calls are refunded automatically.
+Six tools exposed over MCP. Credits are charged per successful call; cache hits are free (an `ask_video` follow-up and a `profile_scan` repeat cost 10) and failed calls are refunded automatically.
 
 | Tool | Credits | What it does |
 |---|---|---|
@@ -38,12 +38,13 @@ Five tools exposed over MCP. Credits are charged per successful call; cache hits
 | `clip_context` | 30 (deep) / 10 (quick) | One time range (5 seconds to 30 minutes) of a video of **any length**; only that range is downloaded. |
 | `ask_video` | 50 / 30 for a time range / 20 quick / 10 follow-up | Answers one specific question about a video, with timestamped evidence; optional JSON answer schema. |
 | `batch_analyze` | each video at its tool's price | Up to 10 videos (each as `quick_transcribe` or `deep_analyze`) plus a cross-video synthesis. |
+| `profile_scan` | 100 per profile / 10 to scan it again within 6 hours | A public Instagram or TikTok creator or business profile: its latest 20 videos with views, likes, comments, length, song and opening hook, each video's outlier score against the profile's median, the top and bottom 3, and posts per week. Private or ineligible profiles are refused at no charge. |
 
 Full schemas and response formats: [`docs/tools.md`](docs/tools.md).
 
 ### Audio
 
-`deep_analyze` and `clip_context` (deep mode) return an optional `analysis.audio` section: sound events with timestamps (e.g. glass breaking, a dog barking, applause, keyboard typing; repeated sounds grouped with every time listed), whether the track is speech, music or other sound, music style and tempo, loudness (LUFS, true peak) and silent gaps. Details: [contendeo.app/docs#audio](https://contendeo.app/docs#audio).
+`deep_analyze` and `clip_context` (deep mode) return an optional `analysis.audio` section: sound events with timestamps (e.g. glass breaking, a dog barking, applause, keyboard typing; repeated sounds grouped with every time listed), whether the track is speech, music or other sound, music style and tempo, loudness (LUFS, true peak) and silent gaps. It also names the songs: each identified song with its title, artist and where it plays, from the platform's own music tag (Instagram, TikTok) or audio fingerprinting, and says so when a song could not be identified. `ask_video` answers questions like "what song is playing?" from the same identification. Details: [contendeo.app/docs#audio](https://contendeo.app/docs#audio).
 
 ## Limits
 
@@ -90,7 +91,7 @@ Details: [`docs/authentication.md`](docs/authentication.md).
 
 | Plan | Price | Credits | Notes |
 |---|---|---|---|
-| Free | $0 | 100 on signup | All five tools, no card |
+| Free | $0 | 100 on signup | All six tools, no card |
 | Pro | $12/month | 1,000/month | Unused credits carry over, cancel anytime |
 | Power | $39/month | 5,000/month | Unused credits carry over, cancel anytime |
 | Pay as you go | $0.015/credit | packs of 500 ($7.50), 1,000, 2,500, 5,000 | No subscription |
