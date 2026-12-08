@@ -38,7 +38,7 @@ Six tools exposed over MCP. Credits are charged per successful call; cache hits 
 | `clip_context` | 30 (deep) / 10 (quick) | One time range (5 seconds to 30 minutes) of a video of **any length**; only that range is downloaded. |
 | `ask_video` | 50 / 30 for a time range / 20 quick / 10 follow-up | Answers one specific question about a video, with timestamped evidence; optional JSON answer schema. |
 | `batch_analyze` | each video at its tool's price | Up to 10 videos (each as `quick_transcribe` or `deep_analyze`) plus a cross-video synthesis. |
-| `profile_scan` | 100 per profile / 10 to scan it again within 6 hours | A public Instagram or TikTok creator or business profile: its latest 20 videos with views, likes, comments, length, song and opening hook, each video's outlier score against the profile's median, the top and bottom 3, and posts per week. Private or ineligible profiles are refused at no charge. |
+| `profile_scan` | 50 for the latest 10 videos, 100 for 20, 250 for up to 50 / 10 to repeat the same scan within 6 hours | A public Instagram or TikTok creator or business profile: its latest 10, 20 or up to 50 videos with views, likes, comments, length, song and opening hook, each video's outlier score against the profile's median, the top and bottom 3, and posts per week. Private or ineligible profiles are refused at no charge. |
 
 Full schemas and response formats: [`docs/tools.md`](docs/tools.md).
 
@@ -83,7 +83,7 @@ Contendeo uses OAuth 2.0 (dynamic client registration, PKCE). First use flow:
 3. Approve the client
 4. Token issued, client reconnects, tools become available
 
-New accounts get **100 free credits**. No card required.
+New accounts get **250 free credits**. No card required. On the free plan your free credits are then topped up to 200 every 30 days (raised to 200 if you have fewer, never added on top; credits you bought are not touched).
 
 Details: [`docs/authentication.md`](docs/authentication.md).
 
@@ -91,7 +91,7 @@ Details: [`docs/authentication.md`](docs/authentication.md).
 
 | Plan | Price | Credits | Notes |
 |---|---|---|---|
-| Free | $0 | 100 on signup | All six tools, no card |
+| Free | $0 | 250 on signup, then topped up to 200 every month | All six tools, no card |
 | Pro | $12/month | 1,000/month | Unused credits carry over, cancel anytime |
 | Power | $39/month | 5,000/month | Unused credits carry over, cancel anytime |
 | Pay as you go | $0.015/credit | packs of 500 ($7.50), 1,000, 2,500, 5,000 | No subscription |
