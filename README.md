@@ -8,6 +8,8 @@ Contendeo is the multimodal layer that lets your AI actually see video — not j
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 ![Status: Live](https://img.shields.io/badge/Status-Live-00FF41?style=flat-square)
 ![Smithery](https://img.shields.io/badge/Smithery-Ready-8a8a8a?style=flat-square)
+[![Contendeo MCP connector](https://glama.ai/mcp/connectors/app.contendeo/contendeo/badges/score.svg)](https://glama.ai/mcp/connectors/app.contendeo/contendeo)
+[![0xKaroshi/contendeo-mcp MCP server](https://glama.ai/mcp/servers/0xKaroshi/contendeo-mcp/badges/score.svg)](https://glama.ai/mcp/servers/0xKaroshi/contendeo-mcp)
 
 ---
 
@@ -18,6 +20,8 @@ Contendeo is a remote MCP server that gives LLMs frame-level context from video 
 Paste a YouTube, Instagram Reels, Twitter/X, TikTok, or direct video URL (.mp4, .webm, .mov) into Claude (or any MCP client). Contendeo downloads, transcribes, extracts keyframes, runs OCR, analyzes visuals and the soundtrack, and returns a structured document. Vimeo links are not supported yet.
 
 Live at **[contendeo.app](https://contendeo.app)**. MCP endpoint: **`https://contendeo.app/mcp?ref=github`** (any address under `https://contendeo.app/mcp` works).
+
+Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=app.contendeo) as `app.contendeo/contendeo` and on [Glama](https://glama.ai/mcp/connectors/app.contendeo/contendeo), where you can browse the tools and check the quality score.
 
 ## Why it exists
 

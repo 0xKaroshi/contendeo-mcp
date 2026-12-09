@@ -2,34 +2,19 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.contendeo/contendeo",
   "title": "Contendeo",
-  "description": "Multimodal video analysis MCP server. Transcription, keyframe vision, and OCR for YouTube, Instagram, X, TikTok, and direct video URLs.",
-  "websiteUrl": "https://contendeo.app",
+  "description": "Video understanding for Claude: transcript plus what's on screen. YouTube, Instagram, TikTok, X.",
+  "websiteUrl": "https://contendeo.app/?ref=registry",
   "repository": {
     "url": "https://github.com/0xKaroshi/contendeo-mcp",
     "source": "github"
   },
-  "version": "0.1.1",
+  "version": "1.0.0",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://contendeo.app/mcp/"
+      "url": "https://contendeo.app/mcp?ref=registry"
     }
   ],
-  "_meta": {
-    "io.modelcontextprotocol.registry/publisher-provided": {
-      "tool": "manual",
-      "version": "0.1.1",
-      "tools_exposed": [
-        "quick_transcribe",
-        "deep_analyze",
-        "clip_context",
-        "batch_analyze"
-      ],
-      "auth": "oauth2",
-      "pricing_model": "credit-based",
-      "free_tier_credits": 10
-    }
-  },
   "icons": [
     {
       "src": "https://contendeo.app/logo.svg",
@@ -45,5 +30,22 @@
         "512x512"
       ]
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "tool": "manual",
+      "auth": "oauth2",
+      "pricing_model": "credit-based, with a free plan",
+      "docs": "https://contendeo.app/docs?ref=registry",
+      "setup": "https://contendeo.app/connect?ref=registry",
+      "tools_exposed": [
+        "quick_transcribe",
+        "deep_analyze",
+        "clip_context",
+        "ask_video",
+        "batch_analyze",
+        "profile_scan"
+      ]
+    }
+  }
 }
