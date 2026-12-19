@@ -62,7 +62,9 @@ Contendeo is a remote MCP server — no local install, no package download. Conn
 
 ### Claude (claude.ai and the desktop app)
 
-Settings → Connectors → Add custom connector → paste `https://contendeo.app/mcp?ref=github` → Add → sign in. Contendeo is also listed in the Claude connectors directory.
+Add it as a custom connector: open **Connectors** (Settings → Connectors; on some accounts Customize → Connectors) → **+ Add** → **Add custom connector** → paste `https://contendeo.app/mcp?ref=github` → **Continue** → **Add** → **Connect** and sign in with Google.
+
+Custom connectors work on every Claude plan; the Free plan allows one. On Team and Enterprise plans an Owner adds the connector first, then members click Connect. Step-by-step with pictures: https://contendeo.app/connect
 
 ### Claude Code
 
